@@ -99,4 +99,16 @@ The push() method directly modified the existing badges array instead of creatin
 Fix:
 
 I used the spread operator to create a new array and added the new badge using a functional state update.
-Bug 5:
+Bug 5 – A lone 0 appears
+
+What I saw:
+
+A zero appeared below the buttons even though I had not earned any badges.
+
+Why it happened:
+
+The expression badges.length && (...) returned zero when the array was empty. React rendered that zero on the page.
+
+Fix:
+
+I changed the condition to badges.length > 0 && (...) so the badge list only appears when badges exist.

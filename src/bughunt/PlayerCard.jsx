@@ -1,7 +1,6 @@
 
 import { useState } from 'react'
 
-// Bug 2 FIX: Move NameField outside PlayerCard
 function NameField({ name, setName }) {
   return (
     <input
@@ -18,20 +17,20 @@ function PlayerCard() {
   const [xp, setXp] = useState(0)
   const [badges, setBadges] = useState([])
 
-  // Bug 3: Still intentionally unfixed
+  // Bug 3 FIX: Functional state updates
   function giveBonus() {
-  for (let i = 0; i < 5; i++) {
-    setXp((currentXp) => currentXp + 1)
+    for (let i = 0; i < 5; i++) {
+      setXp((currentXp) => currentXp + 1)
+    }
   }
-}
 
-  // Bug 4: Still intentionally unfixed
+  // Bug 4 FIX: Create a new array
   function addBadge() {
-  setBadges((currentBadges) => [
-    ...currentBadges,
-    'Badge ' + (currentBadges.length + 1),
-  ])
-}
+    setBadges((currentBadges) => [
+      ...currentBadges,
+      'Badge ' + (currentBadges.length + 1),
+    ])
+  }
 
   let shownName = name
   if (shownName === '') shownName = 'Player'
@@ -66,7 +65,8 @@ function PlayerCard() {
         </button>
       </div>
 
-      {badges.length && (
+      {/* Bug 5 FIX: Explicit boolean condition */}
+      {badges.length > 0 && (
         <ul className="mt-3 flex flex-wrap gap-2">
           {badges.map((b) => (
             <li
