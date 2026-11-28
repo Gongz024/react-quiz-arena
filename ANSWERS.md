@@ -86,5 +86,17 @@ The loop used setXp(xp + 1). All updates used the same old state value because R
 Fix:
 
 I used a functional state update: setXp((currentXp) => currentXp + 1). This allows React to apply all five updates correctly.
-Bug 4:
+Bug 4 – Badges appear late
+
+What I saw:
+
+When I clicked Earn a badge, the badge did not appear immediately.
+
+Why it happened:
+
+The push() method directly modified the existing badges array instead of creating a new array. React did not properly detect the state change.
+
+Fix:
+
+I used the spread operator to create a new array and added the new badge using a functional state update.
 Bug 5:
