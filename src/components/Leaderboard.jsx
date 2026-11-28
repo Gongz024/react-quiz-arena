@@ -22,7 +22,11 @@ function Leaderboard({ scores }) {
               {i + 1}
             </span>
 
-            <span className="flex-1">{s.name}</span>
+           <span className="flex-1">{s.name}</span>
+
+            <span className="text-xs capitalize text-stone-400">
+            {s.difficulty}
+            </span>
 
             <b>{s.points}</b>
           </li>
