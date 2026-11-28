@@ -2,6 +2,10 @@
 function Leaderboard({ scores }) {
   if (scores.length === 0) return null
 
+  const sortedScores = [...scores].sort(
+    (a, b) => b.points - a.points
+  )
+
   return (
     <div className="mt-6 rounded-xl bg-white p-6 text-left shadow">
       <h3 className="mb-3 text-lg font-bold">
@@ -9,7 +13,7 @@ function Leaderboard({ scores }) {
       </h3>
 
       <ol className="divide-y divide-stone-200">
-        {scores.map((s, i) => (
+        {sortedScores.map((s, i) => (
           <li
             key={s.id}
             className="flex items-center gap-3 py-2"
