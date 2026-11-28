@@ -20,10 +20,10 @@ function PlayerCard() {
 
   // Bug 3: Still intentionally unfixed
   function giveBonus() {
-    for (let i = 0; i < 5; i++) {
-      setXp(xp + 1)
-    }
+  for (let i = 0; i < 5; i++) {
+    setXp((currentXp) => currentXp + 1)
   }
+}
 
   // Bug 4: Still intentionally unfixed
   function addBadge() {

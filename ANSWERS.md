@@ -74,6 +74,17 @@ The NameField component was declared inside PlayerCard. React treated it as a ne
 Fix:
 
 I moved NameField outside PlayerCard and passed name and setName through props. This prevents the component from being recreated during every render.
-Bug 3:
+Bug 3 – Bonus adds only 1 XP
+What I saw:
+
+When I clicked Bonus +5 XP, the XP increased by only 1 instead of 5.
+
+Why it happened:
+
+The loop used setXp(xp + 1). All updates used the same old state value because React batches state updates.
+
+Fix:
+
+I used a functional state update: setXp((currentXp) => currentXp + 1). This allows React to apply all five updates correctly.
 Bug 4:
 Bug 5:
